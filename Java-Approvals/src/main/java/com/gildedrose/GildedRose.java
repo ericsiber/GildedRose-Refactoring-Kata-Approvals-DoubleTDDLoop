@@ -23,6 +23,9 @@ class GildedRose {
 
         if (item.name.equals("Aged Brie")) {
             increaseQuality(item);
+            if (isItemExpired(item)) {
+                increaseQuality(item);
+            }
         }
         else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             increaseQuality(item);
@@ -32,20 +35,11 @@ class GildedRose {
                     increaseQuality(item);
                 }
             }
-        } else {
-            decreaseItemQuality(item);
-        }
-
-
-        if (item.name.equals("Aged Brie")) {
-            if (isItemExpired(item)) {
-                increaseQuality(item);
-            }
-        } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             if (isItemExpired(item)) {
                 item.quality = 0;
             }
         } else {
+            decreaseItemQuality(item);
             if (isItemExpired(item)) {
                 decreaseItemQuality(item);
             }
