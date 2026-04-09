@@ -14,26 +14,27 @@ class GildedRose {
     }
 
     private void updateItem(Item item) {
+
         if (item.name.equals("Sulfuras, Hand of Ragnaros")) {
             return;
         }
+
+        updateSellIn(item);
 
         if (item.name.equals("Aged Brie")) {
             increaseQuality(item);
         }
         else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             increaseQuality(item);
-            if (item.sellIn < 11) {
+            if (item.sellIn < 10) {
                 increaseQuality(item);
-                if (item.sellIn < 6) {
+                if (item.sellIn < 5) {
                     increaseQuality(item);
                 }
             }
         } else {
             decreaseItemQuality(item);
         }
-
-        updateSellIn(item);
 
         if (isItemExpired(item)) {
             if (item.name.equals("Aged Brie")) {
