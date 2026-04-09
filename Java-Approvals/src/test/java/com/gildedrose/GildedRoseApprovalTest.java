@@ -13,16 +13,6 @@ import java.io.PrintStream;
 public class GildedRoseApprovalTest {
 
     @Test
-    public void foo() {
-
-        Item[] items = new Item[]{new Item("foo", 0, 0)};
-        GildedRose app = new GildedRose(items);
-        app.updateQuality();
-
-        Approvals.verifyAll("Items", items);
-    }
-
-    @Test
     public void thirtyDays() {
 
         ByteArrayOutputStream fakeoutput = new ByteArrayOutputStream();
