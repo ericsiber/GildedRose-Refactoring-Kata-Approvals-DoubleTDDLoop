@@ -33,9 +33,9 @@ class GildedRose {
             decreaseItemQuality(item);
         }
 
-        item.sellIn = item.sellIn - 1;
+        updateSellIn(item);
 
-        if (item.sellIn < 0) {
+        if (isItemExpired(item)) {
             if (item.name.equals("Aged Brie")) {
                 increaseQuality(item);
             } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
@@ -44,6 +44,14 @@ class GildedRose {
                 decreaseItemQuality(item);
             }
         }
+    }
+
+    private boolean isItemExpired(Item item) {
+        return item.sellIn < 0;
+    }
+
+    private void updateSellIn(Item item) {
+        item.sellIn = item.sellIn - 1;
     }
 
     private void increaseQuality(Item item) {
