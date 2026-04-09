@@ -18,22 +18,33 @@ class GildedRose {
             return;
         }
 
-        if (!item.name.equals("Aged Brie")
-                && !item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-            decreaseItemQuality(item);
-        } else {
+        if (item.name.equals("Aged Brie")) {
+                increaseQuality(item);
+                if (item.quality < 50) {
+                    if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                        if (item.sellIn < 11) {
+                            increaseQuality(item);
+                            if (item.sellIn < 6) {
+                                increaseQuality(item);
+                            }
+                        }
+                    }
+                }
+        }
+        else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
             increaseQuality(item);
             if (item.quality < 50) {
                 if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
                     if (item.sellIn < 11) {
                         increaseQuality(item);
-                    }
-
-                    if (item.sellIn < 6) {
-                        increaseQuality(item);
+                        if (item.sellIn < 6) {
+                            increaseQuality(item);
+                        }
                     }
                 }
             }
+        } else {
+            decreaseItemQuality(item);
         }
 
         item.sellIn = item.sellIn - 1;
