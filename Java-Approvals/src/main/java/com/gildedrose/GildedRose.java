@@ -36,15 +36,21 @@ class GildedRose {
             decreaseItemQuality(item);
         }
 
-        if (isItemExpired(item)) {
-            if (item.name.equals("Aged Brie")) {
+
+        if (item.name.equals("Aged Brie")) {
+            if (isItemExpired(item)) {
                 increaseQuality(item);
-            } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+            }
+        } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+            if (isItemExpired(item)) {
                 item.quality = 0;
-            } else {
+            }
+        } else {
+            if (isItemExpired(item)) {
                 decreaseItemQuality(item);
             }
         }
+
     }
 
     private boolean isItemExpired(Item item) {
