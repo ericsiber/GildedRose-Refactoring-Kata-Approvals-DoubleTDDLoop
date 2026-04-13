@@ -11,6 +11,11 @@ public class UndefinedItem implements SellableItem {
     }
 
     @Override
+    public Item getWrappedItem() {
+        return this.item;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         UndefinedItem conjured = (UndefinedItem) o;

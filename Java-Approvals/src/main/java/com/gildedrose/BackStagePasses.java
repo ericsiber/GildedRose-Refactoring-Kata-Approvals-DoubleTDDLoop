@@ -11,6 +11,11 @@ public class BackStagePasses implements SellableItem {
     }
 
     @Override
+    public Item getWrappedItem() {
+        return this.item;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         BackStagePasses that = (BackStagePasses) o;
@@ -21,4 +26,5 @@ public class BackStagePasses implements SellableItem {
     public int hashCode() {
         return Objects.hashCode(item);
     }
+
 }

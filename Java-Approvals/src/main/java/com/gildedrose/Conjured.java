@@ -11,6 +11,11 @@ public class Conjured implements SellableItem {
     }
 
     @Override
+    public Item getWrappedItem() {
+        return this.item;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Conjured conjured = (Conjured) o;

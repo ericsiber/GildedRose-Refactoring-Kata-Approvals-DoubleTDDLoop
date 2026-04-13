@@ -11,6 +11,16 @@ public class Sulfuras implements SellableItem {
     }
 
     @Override
+    public void updateState() {
+
+    }
+
+    @Override
+    public Item getWrappedItem() {
+        return this.item;
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Sulfuras that = (Sulfuras) o;
@@ -21,4 +31,5 @@ public class Sulfuras implements SellableItem {
     public int hashCode() {
         return Objects.hashCode(item);
     }
+
 }
