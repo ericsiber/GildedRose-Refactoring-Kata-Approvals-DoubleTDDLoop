@@ -20,4 +20,11 @@ public class UpdatableItemFactoryShould {
         var updatableItem = UpdatableItemFactory.buildFrom(item);
         assertThat(updatableItem).isEqualTo(new BackStagePasses(item));
     }
+
+    @Test
+    void create_Conjured_wrapper() {
+        var item = new Item("Conjured Mana Cake", 3, 6);
+        var updatableItem = UpdatableItemFactory.buildFrom(item);
+        assertThat(updatableItem).isEqualTo(new Conjured(item));
+    }
 }

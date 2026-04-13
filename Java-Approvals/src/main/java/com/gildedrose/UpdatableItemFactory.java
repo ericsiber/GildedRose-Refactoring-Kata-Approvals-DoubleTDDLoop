@@ -5,6 +5,9 @@ public class UpdatableItemFactory {
         if ("Backstage passes to a TAFKAL80ETC concert".equals(item.name)) {
             return new BackStagePasses(item);
         }
+        if ("Conjured Mana Cake".equals(item.name)) {
+            return new Conjured(item);
+        }
         return new AgedBrie(item);
     }
 }
