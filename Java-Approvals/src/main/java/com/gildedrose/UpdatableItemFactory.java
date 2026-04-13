@@ -5,6 +5,7 @@ public class UpdatableItemFactory {
         return switch (item.name) {
             case "Backstage passes to a TAFKAL80ETC concert" -> new BackStagePasses(item);
             case "Conjured Mana Cake" -> new Conjured(item);
+            case "Sulfuras, Hand of Ragnaros" -> new Sulfuras(item);
             default -> new AgedBrie(item);
         };
     }

@@ -27,4 +27,11 @@ public class UpdatableItemFactoryShould {
         var updatableItem = UpdatableItemFactory.buildFrom(item);
         assertThat(updatableItem).isEqualTo(new Conjured(item));
     }
+
+    @Test
+    void create_Sulfuras_wrapper() {
+        var item = new Item("Sulfuras, Hand of Ragnaros", 0, 80);
+        var updatableItem = UpdatableItemFactory.buildFrom(item);
+        assertThat(updatableItem).isEqualTo(new Sulfuras(item));
+    }
 }
