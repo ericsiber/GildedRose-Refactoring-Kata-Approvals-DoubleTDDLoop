@@ -19,4 +19,11 @@ public class SellableItemShouldUpdateState {
         agedBrie.updateState();
         assertThat(agedBrie.getWrappedItem()).usingRecursiveComparison().isEqualTo(new Item("Aged Brie", 0, 3));
     }
+
+    @Test
+    void expired_agedBrie_should_drop_sellIn_and_increase_quality_twice() {
+        var agedBrie = new AgedBrie(new Item("Aged Brie", -1, 2));
+        agedBrie.updateState();
+        assertThat(agedBrie.getWrappedItem()).usingRecursiveComparison().isEqualTo(new Item("Aged Brie", -2, 4));
+    }
 }

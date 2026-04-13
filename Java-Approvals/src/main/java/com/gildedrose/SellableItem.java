@@ -5,5 +5,9 @@ public interface SellableItem {
 
     }
 
+    default boolean isItemExpired(Item item) {
+        return item.sellIn < 0;
+    }
+
     Item getWrappedItem();
 }

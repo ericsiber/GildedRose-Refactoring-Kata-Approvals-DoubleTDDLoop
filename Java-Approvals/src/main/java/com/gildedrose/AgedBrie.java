@@ -14,6 +14,9 @@ public class AgedBrie implements SellableItem {
     public void updateState() {
         updateSellIn(item);
         updateQuality(item);
+        if (isItemExpired(item)) {
+            updateQuality(item);
+        }
     }
 
     void updateSellIn(Item item) {
