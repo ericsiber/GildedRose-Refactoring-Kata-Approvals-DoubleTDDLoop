@@ -13,4 +13,11 @@ public class UpdatableItemFactoryShould {
         var updatableItem = UpdatableItemFactory.buildFrom(item);
         assertThat(updatableItem).isEqualTo(new AgedBrie(item));
     }
+
+    @Test
+    void create_BackstagePasses_wrapper() {
+        var item = new Item("Backstage passes to a TAFKAL80ETC concert", 15, 20);
+        var updatableItem = UpdatableItemFactory.buildFrom(item);
+        assertThat(updatableItem).isEqualTo(new BackStagePasses(item));
+    }
 }
