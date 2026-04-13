@@ -1,6 +1,9 @@
 package com.gildedrose;
 
 public interface SellableItem {
+
+    int MAX_QUALITY = 50;
+
     default void updateState() {
 
     }

@@ -25,6 +25,9 @@ public class AgedBrie implements SellableItem {
 
     void updateQuality(Item item) {
         item.quality += 1;
+        if (item.quality > MAX_QUALITY) {
+            item.quality = MAX_QUALITY;
+        }
     }
 
     @Override
