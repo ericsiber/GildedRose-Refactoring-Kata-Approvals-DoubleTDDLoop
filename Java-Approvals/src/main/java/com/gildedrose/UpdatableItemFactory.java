@@ -6,7 +6,8 @@ public class UpdatableItemFactory {
             case "Backstage passes to a TAFKAL80ETC concert" -> new BackStagePasses(item);
             case "Conjured Mana Cake" -> new Conjured(item);
             case "Sulfuras, Hand of Ragnaros" -> new Sulfuras(item);
-            default -> new AgedBrie(item);
+            case "Aged Brie" -> new AgedBrie(item);
+            default -> new UndefinedItem(item);
         };
     }
 }
