@@ -16,18 +16,15 @@ class GildedRose {
     private void updateItem(Item item) {
 
         if (item.name.equals("Sulfuras, Hand of Ragnaros")) {
+            new Sulfuras(item).updateState();
             return;
         }
 
-        updateSellIn(item);
-
         if (item.name.equals("Aged Brie")) {
-            increaseQuality(item);
-            if (isItemExpired(item)) {
-                increaseQuality(item);
-            }
+            new AgedBrie(item).updateState();
         }
         else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+            updateSellIn(item);
             increaseQuality(item);
             if (item.sellIn < 10) {
                 increaseQuality(item);
@@ -39,6 +36,7 @@ class GildedRose {
                 item.quality = 0;
             }
         } else {
+            updateSellIn(item);
             decreaseItemQuality(item);
             if (isItemExpired(item)) {
                 decreaseItemQuality(item);
