@@ -2,7 +2,7 @@ package com.gildedrose;
 
 import java.util.Objects;
 
-public class AgedBrie {
+public class AgedBrie implements SellableItem {
 
     private final Item item;
 

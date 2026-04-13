@@ -2,7 +2,7 @@ package com.gildedrose;
 
 import java.util.Objects;
 
-public class BackStagePasses {
+public class BackStagePasses implements SellableItem {
 
     private final Item item;
 
