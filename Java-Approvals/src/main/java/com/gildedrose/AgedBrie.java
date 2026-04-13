@@ -11,6 +11,20 @@ public class AgedBrie implements SellableItem {
     }
 
     @Override
+    public void updateState() {
+        updateSellIn(item);
+        updateQuality(item);
+    }
+
+    void updateSellIn(Item item) {
+        item.sellIn -= 1;
+    }
+
+    void updateQuality(Item item) {
+        item.quality += 1;
+    }
+
+    @Override
     public Item getWrappedItem() {
         return this.item;
     }
